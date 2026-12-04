@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081426">
+  <meta name="description" content="Game Studio — original games, experiments, and adventures.">
+  <title>Game Studio</title>
+  <style>
+    :root{color-scheme:dark;--bg:#081426;--panel:#10213a;--blue:#58a6ff;--text:#f4f7fb;--muted:#a9b8cc}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 75% 5%,#173b63 0,transparent 38%),var(--bg);color:var(--text);line-height:1.6}
+    a{color:inherit;text-decoration:none}header,main,footer{width:min(1080px,calc(100% - 40px));margin:auto}
+    header{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid #ffffff18}
+    .brand{font-weight:850;letter-spacing:.16em;font-size:.92rem}nav{display:flex;gap:24px;color:var(--muted);font-size:.9rem}nav a:hover{color:var(--blue)}
+    .hero{padding:100px 0 82px;max-width:780px}.eyebrow{color:var(--blue);text-transform:uppercase;letter-spacing:.2em;font-size:.75rem;font-weight:750}
+    h1{font-size:clamp(3rem,8vw,6.2rem);line-height:.98;letter-spacing:-.065em;margin:18px 0 24px}.hero p{color:var(--muted);font-size:1.15rem;max-width:610px}
+    .button{display:inline-block;margin:20px 12px 0 0;padding:12px 19px;border-radius:8px;background:var(--blue);color:#071426;font-weight:750}.button.secondary{background:transparent;color:var(--text);border:1px solid #ffffff35}
+    section{padding:44px 0 70px}h2{font-size:2rem;letter-spacing:-.035em;margin:0 0 10px}.intro{color:var(--muted);margin:0 0 28px}
+    .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.game{background:linear-gradient(145deg,#142b49,var(--panel));border:1px solid #ffffff18;border-radius:16px;padding:28px;min-height:220px}
+    .tag{color:var(--blue);text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:750}.game h3{font-size:1.5rem;margin:12px 0 8px}.game p{color:var(--muted);margin:0}
+    .status{display:inline-block;margin-top:22px;border:1px solid #ffffff24;border-radius:999px;padding:4px 10px;color:#c5d5e8;font-size:.78rem}
+    .about{border-top:1px solid #ffffff18}footer{border-top:1px solid #ffffff18;padding:24px 0 34px;color:var(--muted);font-size:.85rem}
+    @media(max-width:650px){header{align-items:flex-start;gap:16px;flex-direction:column}nav{gap:18px}.hero{padding:76px 0 58px}.games{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="#">GAME STUDIO</a><nav aria-label="Main navigation"><a href="#games">Games</a><a href="#about">About</a></nav></header>
+  <main>
+    <section class="hero"><div class="eyebrow">Independent game studio</div><h1>YOUR WORLD.<br>YOUR GAMES.</h1><p>Big ideas. New worlds. Original games. Welcome to Game Studio — a home for the games we dream up and build.</p><a class="button" href="#games">Explore the games</a><a class="button secondary" href="#about">Meet the studio</a></section>
+    <section id="games"><div class="eyebrow">What we're building</div><h2>Our games</h2><p class="intro">Every great game starts with an idea. Here are a few worlds in the works.</p>
+      <div class="games">
+        <article class="game"><div class="tag">Flight · Building</div><h3>SkyCraft</h3><p>Design your own airplane, experiment with your creations, and take to the skies.</p><span class="status">In development</span></article>
+        <article class="game"><div class="tag">Open world · Adventure</div><h3>10 Beasts of the Open Sky</h3><p>Explore a world among the clouds, discover new places, and uncover an adventure.</p><span class="status">In development</span></article>
+      </div>
+    </section>
+    <section class="about" id="about"><div class="eyebrow">The studio</div><h2>Built from imagination.</h2><p class="intro">Game Studio is where original ideas become playable worlds. We're just getting started — more games and updates are on the way.</p></section>
+  </main>
+  <footer>© 2026 Game Studio. All rights reserved.</footer>
+</body>
+</html>
