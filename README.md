@@ -26,7 +26,10 @@ Read the full guide: [Interface Design Guidelines](docs/INTERFACE-DESIGN.md).
 
 ## Website
 
-The studio homepage is in index.html and is built with HTML and CSS.
+The studio homepage is in `index.html` and is built with HTML and CSS. Each game also has its own project page:
+
+- [SkyCraft](skycraft.html)
+- [10 Beasts of the Open Sky](10-beasts.html)
 
 ## Publish with GitHub Pages
 
