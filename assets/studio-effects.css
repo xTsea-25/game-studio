@@ -1,8 +1,8 @@
 /* Game Studio visual effects — shared across every page */
 :root{--electric:#54d7ff;--pink:#c084fc;--lime:#c7ff6b}
 body{background:radial-gradient(ellipse at 15% 0%,#183a66 0,transparent 42%),radial-gradient(ellipse at 92% 35%,#35205f 0,transparent 34%),#070b18}
-#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.8}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 15%,#54d7ff08 48%,transparent 75%);background-size:220% 100%;animation:sky-sweep 18s linear infinite}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.8}
+body > *:not(#starfield){position:relative;z-index:1}\nbody:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 15%,#54d7ff08 48%,transparent 75%);background-size:220% 100%;animation:sky-sweep 18s linear infinite}
 @keyframes sky-sweep{to{background-position:-220% 0}}
 .brand{display:inline-flex;align-items:center;gap:3px;text-shadow:0 0 24px #54d7ff30}
 .brand span{color:var(--electric)!important}
