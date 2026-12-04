@@ -8,7 +8,7 @@
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   let width = 0, height = 0, stars = [], frame = 0;
-  const resize = () => {
+  const resize = () => {\n    cancelAnimationFrame(frame);
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth; height = window.innerHeight;
     canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
