@@ -88,7 +88,72 @@ function fighter(f){
  ctx.strokeStyle=light;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-d*15,waistY+4);ctx.lineTo(x+d*15,waistY+4);ctx.stroke();
  ctx.restore();
 }
-function draw(){const g=ctx.createLinearGradient(0,0,0,430);g.addColorStop(0,'#142744');g.addColorStop(1,'#0b1528');ctx.fillStyle=g;ctx.fillRect(0,0,900,430);ctx.fillStyle='#213b5c';ctx.fillRect(0,300,900,42);ctx.fillStyle='#162942';ctx.fillRect(0,342,900,88);for(let i=0;i<10;i++){ctx.strokeStyle='#ffffff12';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(i*100,342);ctx.lineTo(i*100-45,430);ctx.stroke()}ctx.strokeStyle='#72e3e866';ctx.lineWidth=3;ctx.strokeRect(28,30,844,365);ctx.fillStyle='#dce8f8';ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.fillText('PUNCHING SIMULATOR ARENA',450,58);ctx.fillStyle='#72e3e8';ctx.fillRect(70,282,760,4);fighter(a);fighter(b);ctx.fillStyle='#c5d3e8';ctx.font='700 13px system-ui';ctx.fillText('PLAYER 1',a.x,405);ctx.fillText(mode==='cpu'?'CPU':'PLAYER 2',b.x,405)}
+function draw(){
+ const W=900,H=430;
+ // Arena atmosphere and upper stadium.
+ const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#101b35');sky.addColorStop(.55,'#24365a');sky.addColorStop(1,'#080f20');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ // Stadium roof beams.
+ ctx.fillStyle='#090f1d';ctx.fillRect(0,0,W,54);
+ ctx.fillStyle='#1d2e4b';ctx.beginPath();ctx.moveTo(0,54);ctx.lineTo(115,0);ctx.lineTo(785,0);ctx.lineTo(900,54);ctx.closePath();ctx.fill();
+ for(let i=0;i<9;i++){const x=55+i*100;ctx.strokeStyle='#91b6e51c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+40,54);ctx.stroke()}
+ // Stadium lights and soft beams.
+ for(const x of [125,775]){
+   const beam=ctx.createRadialGradient(x,68,5,x,175,185);beam.addColorStop(0,'#d9f4ff35');beam.addColorStop(1,'#d9f4ff00');
+   ctx.fillStyle=beam;ctx.beginPath();ctx.moveTo(x-12,52);ctx.lineTo(x-190,270);ctx.lineTo(x+190,270);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#d9f4ff';ctx.fillRect(x-42,42,84,9);
+   for(let j=0;j<6;j++){ctx.fillStyle=j%2?'#8bd9ff':'#ffffff';ctx.fillRect(x-34+j*13,44,7,5)}
+ }
+ // Crowd tiers.
+ ctx.fillStyle='#172642';ctx.fillRect(0,82,W,152);
+ for(let row=0;row<4;row++){
+   for(let col=0;col<49;col++){
+     const x=10+col*19+(row%2)*8,y=102+row*30+(col%3)*2;
+     const colors=['#6c86ad','#9aa9c2','#d28a91','#78b9bd','#d5b56d','#a58bd0'];
+     ctx.fillStyle=colors[(col*3+row*5)%colors.length];ctx.beginPath();ctx.arc(x,y,4.2,0,Math.PI*2);ctx.fill();
+     ctx.fillStyle='#243958';ctx.fillRect(x-4,y+4,8,9);
+   }
+ }
+ // LED advertising boards around the ring.
+ const board=ctx.createLinearGradient(0,0,W,0);board.addColorStop(0,'#143e63');board.addColorStop(.5,'#22516a');board.addColorStop(1,'#4a315d');
+ ctx.fillStyle=board;ctx.fillRect(0,224,W,29);
+ ctx.strokeStyle='#8bd9ff';ctx.lineWidth=2;ctx.strokeRect(0,224,W,29);
+ ctx.fillStyle='#e9f7ff';ctx.font='900 13px system-ui';ctx.textAlign='center';ctx.fillText('GAME STUDIO  •  PUNCHING SIMULATOR  •  MAIN EVENT',450,244);
+ // Ring platform and apron.
+ ctx.fillStyle='#070d18';ctx.beginPath();ctx.moveTo(70,330);ctx.lineTo(830,330);ctx.lineTo(885,389);ctx.lineTo(15,389);ctx.closePath();ctx.fill();
+ const apron=ctx.createLinearGradient(0,330,0,390);apron.addColorStop(0,'#174c70');apron.addColorStop(1,'#0b2039');ctx.fillStyle=apron;ctx.beginPath();ctx.moveTo(70,330);ctx.lineTo(830,330);ctx.lineTo(885,389);ctx.lineTo(15,389);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#65d6e8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(70,330);ctx.lineTo(830,330);ctx.lineTo(885,389);ctx.lineTo(15,389);ctx.closePath();ctx.stroke();
+ // Canvas ring mat, with perspective.
+ const mat=ctx.createLinearGradient(0,260,0,350);mat.addColorStop(0,'#e5edf4');mat.addColorStop(1,'#aebdce');ctx.fillStyle=mat;ctx.beginPath();ctx.moveTo(95,260);ctx.lineTo(805,260);ctx.lineTo(830,330);ctx.lineTo(70,330);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#6b7f9c';ctx.lineWidth=2;ctx.stroke();
+ // Mat markings.
+ ctx.strokeStyle='#8a9bb1';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(450,297,115,25,0,0,Math.PI*2);ctx.stroke();
+ ctx.fillStyle='#244362';ctx.font='900 12px system-ui';ctx.fillText('GS',450,301);
+ ctx.strokeStyle='#b7c4d3';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(450,261);ctx.lineTo(450,329);ctx.stroke();
+ // Corner pads and posts.
+ for(const x of [82,818]){
+   ctx.fillStyle='#0a1527';ctx.fillRect(x-8,205,16,139);
+   ctx.fillStyle=x<450?'#4b9bd8':'#d56c80';ctx.fillRect(x-13,211,26,56);
+   ctx.fillStyle='#f4f7ff';ctx.font='900 10px system-ui';ctx.save();ctx.translate(x,240);ctx.rotate(-Math.PI/2);ctx.fillText(x<450?'BLUE':'RED',0,3);ctx.restore();
+ }
+ // Four taut ropes with slight perspective and highlights.
+ const ropes=[270,289,308,327];
+ ropes.forEach((y,i)=>{
+   ctx.strokeStyle=['#f3f6fb','#d9e4f2','#f3f6fb','#c6d6e8'][i];ctx.lineWidth= i===3?5:4;
+   ctx.beginPath();ctx.moveTo(82,y);ctx.lineTo(818,y);ctx.stroke();
+   ctx.strokeStyle='#ffffff66';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(82,y-1);ctx.lineTo(818,y-1);ctx.stroke();
+ });
+ // Front rope is drawn again to frame the ring.
+ ctx.strokeStyle='#dce8f4';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(70,330);ctx.lineTo(830,330);ctx.stroke();
+ // Ring floor shadows and fighter silhouettes.
+ ctx.fillStyle='#06101c38';ctx.beginPath();ctx.ellipse(a.x,330,31,7,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(b.x,330,31,7,0,0,Math.PI*2);ctx.fill();
+ fighter(a);fighter(b);
+ // Name plates and top scoreboard.
+ ctx.fillStyle='#091426dd';ctx.fillRect(278,64,344,42);ctx.strokeStyle='#8cb9e8';ctx.lineWidth=1.5;ctx.strokeRect(278,64,344,42);
+ ctx.fillStyle='#eaf4ff';ctx.font='900 15px system-ui';ctx.fillText('MAIN EVENT',450,82);
+ ctx.fillStyle='#9fb4d2';ctx.font='800 10px system-ui';ctx.fillText('ROUND 1',450,97);
+ ctx.textAlign='left';ctx.fillStyle='#8bcaff';ctx.font='900 12px system-ui';ctx.fillText('PLAYER 1',34,284);
+ ctx.textAlign='right';ctx.fillStyle='#ff9aaa';ctx.fillText(mode==='cpu'?'CPU':'PLAYER 2',866,284);
+}
 function loop(t){if(!running)return;const dt=Math.min(2,(t-last)/16.67);last=t;update(dt);draw();if(running)raf=requestAnimationFrame(loop)}
 function choose(m){mode=m;$('cpuMode').classList.toggle('active',m==='cpu');$('twoMode').classList.toggle('active',m==='two');$('p2name').textContent=m==='cpu'?'CPU':'PLAYER 2';reset()}
 $('cpuMode').onclick=()=>choose('cpu');$('twoMode').onclick=()=>choose('two');$('start').onclick=reset;$('overlayStart').onclick=reset;
