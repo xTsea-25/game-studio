@@ -24,7 +24,7 @@
 const c=document.getElementById('game'),ctx=c.getContext('2d');const $=id=>document.getElementById(id);
 let mode='cpu',running=false,ended=false,last=0,elapsed=0,raf=0;
 const make=(x,dir,color)=>({x,y:0,vy:0,dir,color,hp:100,walk:0,punch:0,block:false,hit:0,flash:0});
-let a,b;
+let a=make(285,1,'#68a7ff'),b=make(615,-1,'#ff8293');
 function reset(){a=make(285,1,'#68a7ff');b=make(615,-1,'#ff8293');elapsed=0;ended=false;running=true;$('overlay').classList.add('hidden');hud();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 function hud(){$('hp1').textContent=a.hp+' / 100';$('hp2').textContent=b.hp+' / 100';$('bar1').style.width=a.hp+'%';$('bar2').style.width=b.hp+'%';$('p2name').textContent=mode==='cpu'?'CPU':'PLAYER 2'}
 function finish(winner){running=false;ended=true;$('overlayTitle').textContent=winner+' wins!';$('overlayText').textContent='Great match! Press play again for a rematch.';$('overlayStart').textContent='Play again';$('overlay').classList.remove('hidden')}
